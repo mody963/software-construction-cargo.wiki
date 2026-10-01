@@ -1,0 +1,3 @@
+In sprint 0 hebben we ons voornamelijk gericht op het begrijpen van de API en het werkend krijgen van de omgeving. We hebben eerst gekeken naar hoe we de API moesten runnen en hoe we konden controleren of deze daadwerkelijk werkte. Daarna zijn we aan de slag gegaan met de REST-file. Hierin konden we zien welke endpoints beschikbaar waren en welke requests we naar de API konden sturen.
+
+Vervolgens hebben we onderzocht hoe deze requests precies opgebouwd moesten worden, bijvoorbeeld welke URL, methode en gegevens nodig waren. Op deze manier kregen we een beter beeld van hoe de API werkte en hoe we er requests naartoe konden sturen. Deze kennis vormde de basis voor het testen van de API in de volgende sprint.
