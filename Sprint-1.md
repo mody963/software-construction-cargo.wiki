@@ -1,0 +1,5 @@
+In sprint 1 zijn we begonnen met het schrijven van de integration tests voor de API. Hiermee konden we controleren of de verschillende endpoints daadwerkelijk werkten zoals verwacht en hoe de API reageerde op verschillende requests.
+
+Tijdens het testen hebben we onze bevindingen bijgehouden in een endpoint documentatiebestand. Hierin hebben we per endpoint beschreven welke request we konden uitvoeren, welke response we verwachtten en wat we daadwerkelijk terugkregen. Hierdoor kregen we een duidelijk overzicht van de werking en eventuele problemen binnen de API.
+
+Naast het schrijven van de tests hebben we in deze sprint ook verder gewerkt aan het onderzoeksrapport. Hierin hebben we onze bevindingen uit het onderzoek en het testen verwerkt en beschreven welke problemen en verbeterpunten we tijdens het testen zijn tegengekomen.
