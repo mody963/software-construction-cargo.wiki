@@ -1,1 +1,4 @@
 In deze sprint zijn wij bezig geweest met het refactoren van de code. hierbij hebben wij duidelijke afsprken moeten maken over de pushes die we konden doen en wie er wanneer aan welke file kon werken. Dit kwam ook omdat we de main.py op gingen splitsen om de de logica appart te houden van de presentation. Zo hebben we de jsonn schem's gemaakt. buisnes logic appart gezet van de basis logic, de controllers gemaakt en als laatste een generic repo gemaakt voor de algemene crud functionaliteiten. 
+
+
+Als er aanpassingen verder gedaan moeten worden in de main.py laat je als eerste in de groepsapp weten dat je veranderingen wil maken en vraag je na bij de rest of hun momenteel er niet in werken. Werkt iemand er al aan maak dan samen een afspraak hoe laat je ongeveer denkt klaar te zijn zodat de ander ermee aan de slag kan gaan na jou. 
