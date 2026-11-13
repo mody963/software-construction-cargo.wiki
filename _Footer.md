@@ -7,6 +7,7 @@ De eisen die we stellen aan de framework:
 * **Testing**: Onze bestaande pytest-tests kunnen blijven gebruiken of eenvoudig aanpassen en hiervan een pipeline maken.
 * **Complexiteit**: Het framework moet haalbaar zijn om binnen het project te leren en te implementeren.
 
+https://www.digitalapi.ai/blogs/top-10-api-frameworks-choose-your-best-fit-for-2026
 de twee frameworks die het beste bij ons project paste na overleg zijn:
 - FastAPI
 - Flask-RESTful
