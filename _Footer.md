@@ -36,3 +36,99 @@ Richt zich voornamelijk op hoge prestaties en asynchrone verwerking. Dit voegt e
 Kan onze huidige HTTP-server vervangen, maar biedt minder ingebouwde ondersteuning voor REST API-validatie en documentatie. Hierdoor moeten we alsnog veel zelf regelen.
 
 
+
+
+---------------------------------------------------------
+*DataBase*
+
+Bij het ontwikkelen van de CargoHub API is het belangrijk dat de database aan verschillende eisen voldoet. De database is namelijk verantwoordelijk voor het opslaan, ophalen, aanpassen en verwijderen van gegevens, zoals orders, shipments, warehouses en inventories. Wanneer de database niet goed functioneert, heeft dit direct invloed op de werking van de API. Daarom moet de database aansluiten op de non-functionele requirements die voor het project zijn opgesteld.
+
+Bij het project zijn er non functionele requerements opgesteld bij de keuze van de database moet hier ook rekening mee gehouden worden. Hier onder staan alle nonfunctionele requirements opgesteld en staat er bij wat daarbij van de database verwacht wordt
+
+**Betrouwbaarheid en data-integriteit**
+De database moet ervoor zorgen dat gegevens correct worden opgeslagen en dat relaties tussen tabellen behouden blijven. Binnen CargoHub zijn bijvoorbeeld orders, producten en voorraad aan elkaar gekoppeld. Met primary keys en foreign keys kunnen deze relaties worden gecontroleerd.
+
+Daarnaast moet de database transacties ondersteunen. Wanneer een bestelling wordt geplaatst, moeten de bestelling en de voorraadwijziging allebei correct worden verwerkt. Als een van deze acties mislukt, moeten de wijzigingen worden teruggedraaid. Dit is belangrijk voor de Stability van het systeem.
+
+
+**Performance en schaalbaarheid**
+De database moet grote hoeveelheden gegevens efficiënt kunnen verwerken. Volgens onze non-functionele requirement Scalability moet de API bijvoorbeeld meer dan 5000 shipments kunnen verwerken, met een gewenste responstijd onder de 0,49 seconden.
+
+Daarom moet de database indexen ondersteunen om gegevens sneller op te zoeken. Ook moet paginering mogelijk zijn, zodat niet alle gegevens tegelijk opgehaald hoeven te worden. Dit helpt om de API snel te houden wanneer de hoeveelheid data groeit.
+Beschikbaarheid en stabiliteit
+De database moet betrouwbaar beschikbaar zijn, zodat medewerkers zoals order pickers en receiving stations gebruik kunnen blijven maken van de API.
+
+Daarnaast moet de database fouten kunnen opvangen en gegevens kunnen herstellen met bijvoorbeeld back-ups. Wanneer er iets misgaat met de database, moet de API deze fout netjes afhandelen zonder volledig te crashen. Dit sluit aan op Availability en Stability.
+
+
+**Beveiliging**
+De database moet beschermd zijn tegen ongeautoriseerde toegang. Binnen CargoHub wordt gebruikgemaakt van API-keys en Role-Based Access Control (RBAC), waarmee wordt bepaald welke gebruikers bepaalde acties mogen uitvoeren.
+
+Daarnaast moeten databaseverbindingen veilig worden beheerd en moeten geparameteriseerde queries worden gebruikt om SQL-injectie te voorkomen. Dit ondersteunt de non-functionele requirement Security.
+
+
+**Maintainability en Testability**
+De database moet een duidelijke structuur hebben met logische tabellen, kolommen en relaties. Hierdoor kunnen ontwikkelaars de database makkelijker begrijpen en aanpassen.
+
+Ook moet het mogelijk zijn om een aparte testdatabase te gebruiken. Hiermee kunnen Pytest-tests worden uitgevoerd zonder echte gegevens te veranderen. Door de databasetoegang gescheiden te houden van de API-logica wordt het systeem makkelijker te onderhouden en te testen. Dit sluit aan op Maintainability en Testability.
+
+
+**Deployability en configuratie**
+De database moet eenvoudig gebruikt kunnen worden in verschillende omgevingen, zoals ontwikkeling, testen en productie.
+
+Daarom moeten databaseverbindingen via configuratiebestanden of omgevingsvariabelen ingesteld kunnen worden, in plaats van hardcoded paden. Ook moeten wijzigingen in de databasestructuur eenvoudig doorgevoerd kunnen worden, bijvoorbeeld met migrations. Dit sluit aan op 
+Deployability.
+
+
+**Traceability en logging**
+Het moet mogelijk zijn om wijzigingen in de database te herleiden. Wanneer bijvoorbeeld een order wordt aangepast, moet duidelijk zijn wanneer dit is gebeurd en welke gebruiker hiervoor verantwoordelijk was.
+
+Dit kan door tijdstempels en auditlogs bij te houden. De API moet daarnaast relevante verzoeken en fouten loggen, zonder gevoelige gegevens zoals volledige API-keys op te slaan. Dit ondersteunt Traceability.
+
+
+**Concurrency**
+De database moet meerdere verzoeken tegelijkertijd kunnen verwerken zonder dat gegevens onjuist worden aangepast.
+
+Wanneer bijvoorbeeld twee medewerkers tegelijkertijd dezelfde voorraad proberen te reserveren, moet worden voorkomen dat er meer producten worden besteld dan beschikbaar zijn. Dit kan door transacties en locking te gebruiken, samen met voorraadcontroles in de API. Dit is belangrijk voor Stability en Scalability.
+
+
+-------
+
+Met de non functionele requirements in gedachten is er onderzoek gedaan naar verschillende databases, hieruit zijn de volgende databases gekomen: 
+
+
+MongoDB, MongoDB wordt gebruikt door supermarkt ketens en is heel interessant voor ons cargoHUB project. Omdat super markt ketens ook gebruik maken van products, orders, stock. alberthein gebruik mongoDB voor microtransacties verdere voordelen van MongoDB zijn dat het gebruik maakt van flexible gegevens structuur en de schaalbaarheid is heel goed. Dit betekend dat MongoDB goed is voor het verwerken van logistieken gegevens. Ook slaat mongoDB gegevens op in json format en dat doet het project ook dat is een extra voordeel. 
+
+Ook andere supermarktketens gebruiken MongoDB. Het Franse Carrefour gbruikt MongoDB voor het snel verwerken van digitale kassabonnen. Woolworths (een Australische supermarkt keten) gebruikt MongoDB Atlas sinds 2019 voor onder andere voorraadbeheer, bestellingen en leveringen. Vooral Woolworths en Alberthein zijn interessanten voorbeelden voor CargoHub, omdat MongoDB daar wordt ingezet voor vergelijkbare logistieke processen.
+
+Nadelen: in ons huidige json verbanden schema zijn er veel relaties tussen de recourses mongoDB is hier minder geschikt voor. Al zouden we mongoDB kiezen moeten deze relaties opnieuw opgezet worden. Omdat mongoDB minder geschikt is als relationele databases moeten complexe relaties opnieuw geschreven worden en kunnen misschien weer voor problemen zorgen als deze relaties veranderen, dit sluit niet goed aan op de requirement van maintainability.
+
+Bronnen:
+https://www.mongodb.com/solutions/customer-case-studies/albert-heijn#results
+https://www.mongodb.com/solutions/customer-case-studies/woolworths
+https://www.mongodb.com/solutions/customer-case-studies/carrefour#solution
+
+
+PostgreSQL, PostgreSQL is een relationele database die interesant is voor ons CargoHub-project. Omdat er binnen CargoHub veel word gewerkt met products, orders, shipments en stock, het is belangrijk dat de relaties tussen deze gegevens goed worden bijgehouden. PostgreSQL is hier geschikt voor omdat het gebruikmaakt van primary keys en foreign keys. Ook ondersteunt PostgreSQL transacties, waardoor bijvoorbeeld een order en de bijbehorende voorraadwijziging samen verwerkt kunnen worden. Dit sluit goed aan op onze requirements van Stability en Maintainability. Daarnaast kan PostgreSQL goed omgaan met meerdere gebruikers die tegelijkertijd gegevens aanpassen, wat belangrijk is voor Scalability.
+
+Een bekend voorbeeld van PostgreSQL is Instagram. Instagram heeft PostgreSQL gebruikt om grote hoeveelheden gegevens en relaties tussen gebruikers op te slaan. Ook wordt PostgreSQL gebruikt door verschillende bedrijven die met API's en grote hoeveelheden data werken. Dit laat zien dat PostgreSQL niet alleen geschikt is voor kleinere projecten, maar ook voor grotere applicaties. Voor CargoHub is dit interessant omdat we een database zoeken die ook bij uitbreiding van het systeem goed blijft werken.
+
+Nadelen: PostgreSQL heeft wel meer configuratie nodig dan bijvoorbeeld SQLite. Er moet een aparte databaseserver worden opgezet en onderhouden. Ook moeten we onze huidige databaseverbindingen aanpassen als we overstappen. Dit kost extra tijd en kan voor nieuwe problemen zorgen tijdens de ontwikkeling. Hierdoor sluit PostgreSQL iets minder goed aan op onze requirement Deployability, omdat het opzetten van de applicatie ingewikkelder wordt.
+
+Bronnen:
+https://www.postgresql.org/docs/current/mvcc.html
+https://www.postgresql.org/docs/current/transaction-iso.html
+
+
+SQLite, sqlite is een database die interessant kan zijn voor ons CargoHub-project. SQLite slaat alle gegevens op in één bestand en heeft geen aparte server nodig. Hierdoor is het makkelijk om de applicatie op te zetten en te testen. Ook ondersteunt SQLite relaties tussen tabellen en transacties, waardoor orders, shipments en stock betrouwbaar opgeslagen kunnen worden. Dit sluit goed aan op onze requirements van Deployability, Maintainability en Testability.
+
+SQLite wordt ook gebruikt door bekende applicaties zoals Firefox en Adobe Lightroom. zij gebruiken SQLite om lokaal gegevens op te slaan. Dit toont aan dat SQLite een betrouwbare database is voor verschillende toepassingen. Voor CargoHub is het voordeel vooral dat SQLite eenigzins eenvoudig te implementeren is. Daarnaast kan SQLite prima duizenden shipments opslaan, waardoor onze eis van meer dan 5000 shipments niet direct een probleem hoeft te zijn.
+
+Nadelen: SQLite kan minder goed omgaan met veel gelijktijdige schrijfacties. Er kan namelijk maar één schrijvende transactie tegelijk actief zijn. Wanneer meerdere order pickers tegelijkertijd de voorraad willen aanpassen, kunnen hierdoor vertragingen ontstaan. Dit kan invloed hebben op onze requirements van Scalability en de responstijd van 0,49 seconden. Ook is SQLite minder geschikt wanneer we de API later over meerdere servers willen verdelen. Hierdoor is SQLite vooral handig voor een kleinere applicatie, maar mogelijk minder geschikt voor toekomstige uitbreidingen.
+
+Bronnen:
+
+http://sqlite.org/isolation.html
+https://www.sqlite.org/whentouse.html
+
+
