@@ -124,7 +124,7 @@ SQLite, sqlite is een database die interessant kan zijn voor ons CargoHub-projec
 
 SQLite wordt ook gebruikt door bekende applicaties zoals Firefox en Adobe Lightroom. zij gebruiken SQLite om lokaal gegevens op te slaan. Dit toont aan dat SQLite een betrouwbare database is voor verschillende toepassingen. Voor CargoHub is het voordeel vooral dat SQLite eenigzins eenvoudig te implementeren is. Daarnaast kan SQLite prima duizenden shipments opslaan, waardoor onze eis van meer dan 5000 shipments niet direct een probleem hoeft te zijn.
 
-Nadelen: SQLite kan minder goed omgaan met veel gelijktijdige schrijfacties. Er kan namelijk maar één schrijvende transactie tegelijk actief zijn. Wanneer meerdere order pickers tegelijkertijd de voorraad willen aanpassen, kunnen hierdoor vertragingen ontstaan. Dit kan invloed hebben op onze requirements van Scalability en de responstijd van 0,49 seconden. Ook is SQLite minder geschikt wanneer we de API later over meerdere servers willen verdelen. Hierdoor is SQLite vooral handig voor een kleinere applicatie, maar mogelijk minder geschikt voor toekomstige uitbreidingen.
+Nadelen: SQLite kan minder goed omgaan met veel gelijktijdige requests. Er kan namelijk maar één schrijvende transactie tegelijk actief zijn. Wanneer meerdere order pickers tegelijkertijd de voorraad willen aanpassen, kunnen hierdoor vertragingen ontstaan. Dit kan invloed hebben op onze requirements van Scalability en de responstijd van 0,49 seconden. Ook is SQLite minder geschikt wanneer we de API later over meerdere servers willen verdelen. Hierdoor is SQLite vooral handig voor een kleinere applicatie, maar mogelijk minder geschikt voor toekomstige uitbreidingen.
 
 Bronnen:
 
