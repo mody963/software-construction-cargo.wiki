@@ -132,4 +132,113 @@ Bronnen:
 http://sqlite.org/isolation.html
 https://www.sqlite.org/whentouse.html
 
+------------------------
+Hier is een vergelijking van vier van de meest populaire CI/CD-platforms, gevolgd door een onderbouwing die gebruikt wordt om de keuze voor GitHub Actions te verantwoorden.
+
+
+1. GitHub Actions
+GitHub Actions is een event-gedreven automatiseringsplatform dat standaard is ingebouwd in GitHub. Het stelt je in staat om code te bouwen, testen en deployen direct vanuit je repository door middel van YAML-bestanden.
+
+
+•	Voordelen:
+
+
+o	makkelijke integratie: Het zit standaard in GitHub. Je hoeft geen externe diensten te koppelen, webhooks te configureren of accounts aan te maken bij derde partijen.
+
+o	Enorme Marketplace: De GitHub Actions Marketplace bevat tienduizenden kant-en-klare, door de community gemaakte acties (zoals actions/checkout of actions/setup-python). Hierdoor hoef je zelden zelf complexe bash-scripts te schrijven.
+
+o	Geen onderhoud: GitHub levert volledig beheerde 'runners' (servers op Linux, macOS of Windows), dus je hoeft zelf geen infrastructuur te beheren.
+
+o	Gebruiksvriendelijk voor beginners: De instapdrempel is erg laag; je hebt vaak binnen 15 minuten een werkende pijplijn draaien.
+
+•	Nadelen:
+
+
+o	Vendor Lock-in: Je CI/CD logica is sterk gekoppeld aan GitHub. Mocht de organisatie ooit overstappen naar GitLab of Bitbucket, dan moet alles herschreven worden.
+
+o	Enterprise beperkingen: Voor zeer complexe enterprise-omgevingen mist het soms wat geavanceerde functies (zoals overkoepelende analyses over honderden projecten tegelijk) vergeleken met gespecialiseerde tools.
+
+bronnen: https://github.com/marketplace?type=actions 
+https://docs.gitlab.com/ci/ 
+
+2. GitLab CI/CD
+GitLab CI/CD is onderdeel van GitLab's alles-in-één DevOps platform, waarbij broncodebeheer, CI/CD en security scanning in één applicatie zitten.
+
+
+•	Voordelen:
+
+
+o	Alles-in-één platform: Security scans (SAST, DAST) en deployments zijn direct in het platform geïntegreerd zonder externe plugins.
+
+o	Krachtige pijplijnen: Extreem flexibel voor complexe, grootschalige workflows, zoals dynamische 'child pipelines' en Kubernetes-integraties.
+
+o	Zeer geschikt voor Self-Hosting: Bedrijven die hun code en servers strikt op hun eigen netwerk (on-premise) moeten houden, kiezen vaak voor GitLab.
+
+•	Nadelen:
+
+
+o	Steilere leercurve: De syntaxis van .gitlab-ci.yml en de workflow-concepten zijn voor beginners vaak iets lastiger te begrijpen dan die van GitHub Actions.
+
+o	Kosten bij opschalen: De betaalde SaaS-versie kan per gebruiker snel in de papieren lopen als je premium CI/CD-functies nodig hebt.
+
+3. Jenkins
+Jenkins is de 'grootvader' van moderne CI/CD. Het is een gratis, open-source automatiseringsserver die je volledig zelf moet hosten en beheren.
+
+
+•	Voordelen:
+
+
+o	Ultieme flexibiliteit: Met meer dan 1.800 plugins kan Jenkins letterlijk met elke tool, cloud-provider of tech-stack praten.
+
+o	Kosten (Software): De software zelf is 100% gratis, zonder licentiekosten of limieten op build-minuten.
+
+o	Platform-onafhankelijk: Het maakt Jenkins niet uit waar je code staat (GitHub, Bitbucket, of een lokale server); het werkt met alles.
+
+•	Nadelen:
+
+
+o	Veel beheer en onderhoud: Je bent zelf verantwoordelijk voor het draaien van de server, het updaten van het besturingssysteem en het beheer van Jenkins zelf.
+
+o	"Plugin Hell": Omdat het systeem zwaar leunt op plugins, zorgen updates regelmatig voor compatibiliteitsproblemen waardoor pijplijnen breken.
+
+o	Verouderde interface: De UI voelt erg ouderwets aan vergeleken met moderne cloud-oplossingen.
+
+bronnen: https://plugins.jenkins.io 
+https://www.cloudbees.com   -> paid hell
+
+4. CircleCI
+CircleCI is een cloud-native CI/CD tool die specifiek is ontworpen voor maximale snelheid en eenvoud.
+
+
+•	Voordelen:
+
+
+o	Razendsnel: Focust enorm op performance, met functies zoals geavanceerde Docker caching en automatische test-splitsing om build-tijden te verkorten.
+
+o	Geen infrastructuurbeheer: Net als bij GitHub Actions draait alles in de cloud en hoef je geen servers te onderhouden.
+
+o	"Orbs": Maakt gebruik van herbruikbare configuratiepakketten genaamd Orbs (vergelijkbaar met GitHub Actions) om de setup simpel te houden.
+
+•	Nadelen:
+
+
+o	Prijsmodel: Het op verbruik gebaseerde prijsmodel kan onvoorspelbaar en erg duur worden voor teams die heel vaak en veel bouwen.
+
+o	Docker beperkingen: Er gelden soms harde limieten (zoals het gebruik van slechts één primaire Docker image per taak), wat complexe workflows kan beperken.
+
+bronnen: https://circleci.com/developer/orbs 
+
+
+Conclusie & Verantwoording voor GitHub Actions: Voor dit project is GitHub Actions geselecteerd als de primaire CI/CD tool. Hoewel tools als Jenkins veel aanpassingsmogelijkheden bieden en GitLab CI/CD ideaal is voor grote enterprises, sluit GitHub Actions perfect aan bij de scope en de randvoorwaarden van dit project om de volgende redenen:
+
+
+1.	Aansluiting op het lesmateriaal: De workshops en voorbeelden vanuit de opleiding maken standaard gebruik van GitHub Actions. Door dezelfde tool te gebruiken, voorkomen we onnodige wrijving en sluiten we direct aan bij de best practices die in de cursus worden onderwezen.
+
+2.	Wrijvingsloze integratie: Omdat de broncode van dit project al op GitHub wordt gehost, biedt Actions een "zero-configuration" setup. We hoeven geen externe applicaties te autoriseren, geen API-tokens te beheren en geen externe servers op te zetten (zoals bij Jenkins wel het geval zou zijn).
+
+3.	Hoge ontwikkelsnelheid: Door gebruik te maken van de GitHub Actions Marketplace kunnen we kant-en-klare, door de community geteste componenten gebruiken voor standaardtaken (zoals code uitchecken of een testomgeving klaarzetten). Dit bespaart veel tijd op het schrijven van complexe configuratiescripts.
+
+4.	Geen infrastructuur-overhead: Omdat GitHub Actions een volledig beheerde SaaS-dienst is, levert GitHub de benodigde rekenkracht (runners) direct uit de doos. Hierdoor kan ons team zich 100% focussen op het schrijven van goede code voor de API, in plaats van tijd te verliezen aan het beheren van een CI/CD-server.
+
+
 
