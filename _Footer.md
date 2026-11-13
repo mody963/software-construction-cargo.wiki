@@ -13,6 +13,7 @@ de twee frameworks die het beste bij ons project paste na overleg zijn:
 - Flask-RESTful
 
 fast api maakt eigenlijk al gebruik van python typehinting en pydantic( let ook weer op types en zet alles juist om (in ons geval handig voor de json bestanden), het heeft een basicmodel, via basesettings kun je ook makkelijk de env files uitlezen, het genereert swagger documentatie om de endpoints te kunnen bekijken. Het ondersteunt async wat handig is als je meerdere verzoeken tegelijkertijd kan hebben. nadelen: BaseHTTPRequestHandler vervangen door fast api routes, het team moet pydantic leren gebruiken dus vereist wel wat werk, tests mogelijk aangepast worden. 
+https://fastapi.tiangolo.com/tutorial/
 
 Flask-RESTful is een best lichtgewicht framework die veel vrijheid geeft bij het indelen van de code en makkelijk te leren en toepassen is. veel bestaande functies kunnen we houden alleen de routing moet wel aangepast worden. zorgt ook voor minder herhaaldelijke code, zorgt ook voor automatische json verwerking(De extensie zet Python-dictionaries en lijsten direct om naar geldige JSON-antwoorden.) de opzet zelf heeft een goede vangrail die gebruik maakt van api.add_resource() hierdoor zijn de resources en endpoints makkelijk te vinden. nadelen validatie en steriliatie minder goed dan fastapi. meer zelf letten op de http foutmeldingen en responses. Omdat er veel syntax vrijheid is zorgt het wel voor een risico dat dingen anders aangepakt kunnen worden per resource maar dat valt met de afspraken van eerder wel mee als nadeel. 
 
